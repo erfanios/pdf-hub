@@ -1,14 +1,14 @@
 [
   {
-    "id": "integration-durch-substitution",
+    "id": "erfanios-analysis-integration-durch-substitution",
     "title": "Integration durch Substitution",
     "course": "Mathematik",
     "category": "Analysis",
     "source_repo": "erfanios/pdf-push-submodul",
     "source_key": "erfanios/analysis",
-    "file_path": "published-pdfs/mathematik/integration-durch-substitution.pdf",
-    "release_url": "https://github.com/erfanios/pdf-push-submodul/releases/download/pdf-latest/integration-durch-substitution.pdf",
-    "sha": "dd5775366f25bb88fe3fac09443e956208275e29a3273efe3f9f02e038be2623",
-    "updated_at": "2026-12-25T21:07:03+01:00"
+    "file_path": "published-pdfs/mathematik/erfanios-analysis-integration-durch-substitution.pdf",
+    "release_url": "https://github.com/erfanios/pdf-push-submodul/releases/download/analysis-pdf-latest/integration-durch-substitution.pdf",
+    "sha": "20c21b325d55c7c8f263dbcd018980261d8c4a763de45ff77b8b050a1d9c329e",
+    "updated_at": "2026-12-25T22:31:43+01:00"
   }
 ]
