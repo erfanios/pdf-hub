@@ -1,0 +1,83 @@
+name: Build and deploy PDF hub
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [pdf-updated]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Update catalog from dispatch payload
+        if: github.event_name == 'repository_dispatch'
+        env:
+          DISPATCH_JSON: ${{ toJson(github.event.client_payload) }}
+          SOURCE_REPO_READ_TOKEN: ${{ secrets.SOURCE_REPO_READ_TOKEN }}
+        run: python3 scripts/catalog.py --dispatch-json "$DISPATCH_JSON"
+
+      - name: Sync manually added PDFs
+        run: python3 scripts/catalog.py --sync-manual
+
+      - name: Download catalog release assets
+        env:
+          SOURCE_REPO_READ_TOKEN: ${{ secrets.SOURCE_REPO_READ_TOKEN }}
+        run: python3 scripts/catalog.py --download-catalog
+
+      - name: Verify catalog
+        run: python3 scripts/catalog.py --verify
+
+      - name: Generate static index
+        run: python3 scripts/generate_index.py
+
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Prepare Pages site
+        run: |
+          rm -rf public
+          mkdir public
+          cp index.html pdfs.json public/
+          python3 scripts/catalog.py --prepare-site public
+
+      - name: Commit catalog updates
+        if: github.event_name == 'repository_dispatch' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pdfs.json index.html
+          if ! git diff --cached --quiet; then
+            git diff --cached --stat
+            git commit -m "Update PDF catalog"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

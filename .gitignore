@@ -1,0 +1,4 @@
+public/
+published-pdfs/
+__pycache__/
+*.py[cod]
