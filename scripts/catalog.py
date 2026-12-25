@@ -44,6 +44,10 @@ def save_catalog(entries: list) -> None:
     CATALOG.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def catalog_source_key(entry: dict) -> str:
+    return str(entry.get("source_key") or entry.get("source_repo", "")).strip("/")
+
+
 def validate_release_url(url: str, source_repo: str) -> None:
     parsed = urlparse(url)
     if (parsed.scheme != "https" or parsed.netloc != "github.com"
@@ -170,8 +174,12 @@ def update_from_dispatch(payload: dict) -> None:
     if not isinstance(replace_source, bool):
         raise ValueError("replace_source must be a boolean")
     source_repo = str(payload.get("source_repo", "")).strip("/")
-    if replace_source and not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", source_repo):
+    source_key = str(payload.get("source_key") or source_repo).strip("/")
+    repository_pattern = r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
+    if replace_source and not re.fullmatch(repository_pattern, source_repo):
         raise ValueError("replace_source needs a valid source_repo")
+    if replace_source and not re.fullmatch(repository_pattern, source_key):
+        raise ValueError("replace_source needs a valid source_key")
     if not isinstance(documents, list) or (not documents and not replace_source):
         raise ValueError("dispatch documents must be a non-empty array unless replacing a source snapshot")
 
@@ -182,21 +190,27 @@ def update_from_dispatch(payload: dict) -> None:
             raise ValueError("each dispatch document must be an object")
         if replace_source and str(document.get("source_repo", "")).strip("/") != source_repo:
             raise ValueError("all replacement documents must belong to source_repo")
-        entry = catalog_entry_from_dispatch(document)
+        document_source_key = str(document.get("source_key") or source_key).strip("/")
+        if replace_source and document_source_key != source_key:
+            raise ValueError("all replacement documents must belong to source_key")
+        entry = catalog_entry_from_dispatch(document, source_key)
         if entry["id"] in updated_ids:
             raise ValueError(f"duplicate dispatch id: {entry['id']}")
         updated_ids.add(entry["id"])
-        entries = [item for item in entries if item.get("id") != entry["id"]]
+        entries = [
+            item for item in entries
+            if item.get("id") != entry["id"] or catalog_source_key(item) != source_key
+        ]
         entries.append(entry)
     if replace_source:
         entries = [
             item for item in entries
-            if item.get("source_repo", "").strip("/") != source_repo or item.get("id") in updated_ids
+            if catalog_source_key(item) != source_key or item.get("id") in updated_ids
         ]
     save_catalog(entries)
 
 
-def catalog_entry_from_dispatch(payload: dict) -> dict:
+def catalog_entry_from_dispatch(payload: dict, source_key: str | None = None) -> dict:
     required = ("id", "title", "course", "category", "source_repo")
     missing = [key for key in required if not str(payload.get(key, "")).strip()]
     if missing:
@@ -205,6 +219,9 @@ def catalog_entry_from_dispatch(payload: dict) -> dict:
     entry_id = slug(str(payload["id"]))
     release_url = str(payload.get("release_url") or payload.get("download_url") or "").strip()
     source_repo = str(payload["source_repo"]).strip("/")
+    source_key = str(source_key or payload.get("source_key") or source_repo).strip("/")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", source_key):
+        raise ValueError("source_key must be a valid owner/repository")
     updated_at = str(payload.get("updated_at") or payload.get("tag") or "").strip()
     sha = str(payload.get("sha") or "").strip().lower()
 
@@ -232,6 +249,7 @@ def catalog_entry_from_dispatch(payload: dict) -> dict:
         "course": str(payload["course"]).strip(),
         "category": str(payload["category"]).strip(),
         "source_repo": source_repo,
+        "source_key": source_key,
         "file_path": relative_web_path(destination),
         "release_url": release_url or None,
         "sha": sha,

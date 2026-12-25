@@ -5,6 +5,7 @@
     "course": "Mathematik",
     "category": "Analysis",
     "source_repo": "erfanios/pdf-push-submodul",
+    "source_key": "erfanios/analysis",
     "file_path": "published-pdfs/mathematik/integration-durch-substitution.pdf",
     "release_url": "https://github.com/erfanios/pdf-push-submodul/releases/download/pdf-latest/integration-durch-substitution.pdf",
     "sha": "dd5775366f25bb88fe3fac09443e956208275e29a3273efe3f9f02e038be2623",

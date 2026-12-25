@@ -91,6 +91,61 @@ class CatalogTest(unittest.TestCase):
         entries = json.loads((ROOT / "pdfs.json").read_text())
         self.assertEqual([entry["id"] for entry in entries], ["keep"])
 
+    def test_replace_source_is_scoped_when_releases_share_a_repository(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as temp:
+            pdf = Path(temp) / "replacement.pdf"
+            pdf.write_bytes(b"%PDF-1.4 replacement")
+            publisher_repo = "erfanios/pdf-push-submodul"
+            source_repo = "erfanios/analysis"
+            other_source = "erfanios/stochastik"
+            (ROOT / "pdfs.json").write_text(json.dumps([
+                {
+                    "id": "old-analysis",
+                    "source_repo": publisher_repo,
+                    "source_key": source_repo,
+                    "course": "Math",
+                    "category": "Skript",
+                    "title": "Old analysis PDF",
+                },
+                {
+                    "id": "keep-stochastik",
+                    "source_repo": publisher_repo,
+                    "source_key": other_source,
+                    "course": "Stochastik",
+                    "category": "Skript",
+                    "title": "Keep stochastic PDF",
+                },
+            ]))
+            payload = {
+                "source_repo": publisher_repo,
+                "source_key": source_repo,
+                "replace_source": True,
+                "documents": [{
+                    "id": "analysis-approved",
+                    "title": "Analysis PDF",
+                    "course": "Math",
+                    "category": "Skript",
+                    "source_repo": publisher_repo,
+                    "source_key": source_repo,
+                    "file_path": pdf.relative_to(ROOT).as_posix(),
+                }],
+            }
+
+            subprocess.run(
+                [sys.executable, str(CATALOG_SCRIPT), "--dispatch-json", json.dumps(payload)],
+                check=True,
+            )
+
+            entries = json.loads((ROOT / "pdfs.json").read_text())
+            self.assertEqual(
+                {entry["id"] for entry in entries},
+                {"analysis-approved", "keep-stochastik"},
+            )
+            self.assertEqual(
+                next(entry for entry in entries if entry["id"] == "analysis-approved")["source_key"],
+                source_repo,
+            )
+
     def test_pages_site_copies_only_catalog_pdfs(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as temp:
             temporary_root = Path(temp)
