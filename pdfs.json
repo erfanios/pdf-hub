@@ -1,15 +1,15 @@
 [
   {
-    "id": "erfanios-2026-10-advanced-programming-for-ai-ap-notes",
-    "title": "Advanced Programming Notes",
+    "id": "erfanios-2026-10-advanced-programming-for-ai-ap-spick",
+    "title": "Advanced Programming spick",
     "course": "Advanced programming for ai",
-    "category": "notes",
+    "category": "spick",
     "source_repo": "erfanios/pdf-push-submodul",
     "source_key": "erfanios/2026-10-advanced-programming-for-ai",
-    "file_path": "published-pdfs/advanced-programming-for-ai/erfanios-2026-10-advanced-programming-for-ai-ap-notes.pdf",
-    "release_url": "https://github.com/erfanios/pdf-push-submodul/releases/download/advanced-programming-for-ai-pdf-latest/ap-notes.pdf",
-    "sha": "fdca48f4ae7a46ccf42026d0d09f892d1ad8514535fd42922f29e202f640cf9a",
-    "updated_at": "2026-12-25T23:37:05+01:00"
+    "file_path": "published-pdfs/advanced-programming-for-ai/erfanios-2026-10-advanced-programming-for-ai-ap-spick.pdf",
+    "release_url": "https://github.com/erfanios/pdf-push-submodul/releases/download/advanced-programming-for-ai-pdf-latest/ap-spick.pdf",
+    "sha": "689a92f812af5bae7da281f0ce29c6e1a47774d291892557a9b736a455a0026e",
+    "updated_at": "2026-12-25T23:57:35+01:00"
   },
   {
     "id": "erfanios-analysis-integration-durch-substitution",
