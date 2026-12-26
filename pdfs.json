@@ -12,28 +12,28 @@
     "updated_at": "2026-12-25T23:57:35+01:00"
   },
   {
-    "id": "erfanios-analysis-ana2-notes",
-    "title": "Analyse II Notizen",
-    "course": "Mathematik",
-    "category": "Analysis",
-    "source_repo": "erfanios/pdf-push-submodul",
-    "source_key": "erfanios/analysis",
-    "file_path": "published-pdfs/mathematik/erfanios-analysis-ana2-notes.pdf",
-    "release_url": "https://github.com/erfanios/pdf-push-submodul/releases/download/analysis-pdf-latest/ana2-notes.pdf",
-    "sha": "b4c966713d2f44cc680e6003833a273d571b2d69a43e8e5a39c502ef980cd479",
-    "updated_at": "2026-12-26T18:02:07+01:00"
-  },
-  {
     "id": "erfanios-analysis-integration-durch-substitution",
     "title": "Integration durch Substitution",
-    "course": "Mathematik",
-    "category": "Analysis",
+    "course": "Analysis",
+    "category": "Rezepte",
     "source_repo": "erfanios/pdf-push-submodul",
     "source_key": "erfanios/analysis",
-    "file_path": "published-pdfs/mathematik/erfanios-analysis-integration-durch-substitution.pdf",
+    "file_path": "published-pdfs/analysis/erfanios-analysis-integration-durch-substitution.pdf",
     "release_url": "https://github.com/erfanios/pdf-push-submodul/releases/download/analysis-pdf-latest/integration-durch-substitution.pdf",
-    "sha": "c96d7201c7ca18155e2fba56a1cfc61d3e1d39e7eb189b1715840b8f32d2232c",
-    "updated_at": "2026-12-26T18:02:07+01:00"
+    "sha": "52a84d7b88026284c167578974b60979277c0a20621bd1bbb351e38a5cf1888c",
+    "updated_at": "2026-12-26T18:37:48+01:00"
+  },
+  {
+    "id": "erfanios-analysis-ana2-notes",
+    "title": "Analyse II Notizen",
+    "course": "Analysis",
+    "category": "Zusammenfassungen",
+    "source_repo": "erfanios/pdf-push-submodul",
+    "source_key": "erfanios/analysis",
+    "file_path": "published-pdfs/analysis/erfanios-analysis-ana2-notes.pdf",
+    "release_url": "https://github.com/erfanios/pdf-push-submodul/releases/download/analysis-pdf-latest/ana2-notes.pdf",
+    "sha": "dc66e8489ac82a9c3ea726fc57ae89aa4f41d0522cc03889e56fd5b17c1731da",
+    "updated_at": "2026-12-26T18:37:48+01:00"
   },
   {
     "id": "erfanios-stochastik-stoch-zusammenfassung",
