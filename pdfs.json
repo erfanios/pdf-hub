@@ -12,6 +12,18 @@
     "updated_at": "2026-12-25T23:57:35+01:00"
   },
   {
+    "id": "erfanios-analysis-ana2-notes",
+    "title": "Analyse II Notizen",
+    "course": "Mathematik",
+    "category": "Analysis",
+    "source_repo": "erfanios/pdf-push-submodul",
+    "source_key": "erfanios/analysis",
+    "file_path": "published-pdfs/mathematik/erfanios-analysis-ana2-notes.pdf",
+    "release_url": "https://github.com/erfanios/pdf-push-submodul/releases/download/analysis-pdf-latest/ana2-notes.pdf",
+    "sha": "b4c966713d2f44cc680e6003833a273d571b2d69a43e8e5a39c502ef980cd479",
+    "updated_at": "2026-12-26T18:02:07+01:00"
+  },
+  {
     "id": "erfanios-analysis-integration-durch-substitution",
     "title": "Integration durch Substitution",
     "course": "Mathematik",
@@ -20,8 +32,8 @@
     "source_key": "erfanios/analysis",
     "file_path": "published-pdfs/mathematik/erfanios-analysis-integration-durch-substitution.pdf",
     "release_url": "https://github.com/erfanios/pdf-push-submodul/releases/download/analysis-pdf-latest/integration-durch-substitution.pdf",
-    "sha": "20c21b325d55c7c8f263dbcd018980261d8c4a763de45ff77b8b050a1d9c329e",
-    "updated_at": "2026-12-25T22:31:43+01:00"
+    "sha": "c96d7201c7ca18155e2fba56a1cfc61d3e1d39e7eb189b1715840b8f32d2232c",
+    "updated_at": "2026-12-26T18:02:07+01:00"
   },
   {
     "id": "erfanios-stochastik-stoch-zusammenfassung",
