@@ -36,6 +36,30 @@
     "updated_at": "2026-12-27T01:03:51+01:00"
   },
   {
+    "id": "erfanios-math-for-ai-math-for-ai-cherrypick",
+    "title": "Cherry Pick of Math for AI",
+    "course": "Math for Ai",
+    "category": "Spick",
+    "source_repo": "erfanios/pdf-push-submodul",
+    "source_key": "erfanios/math-for-ai",
+    "file_path": "published-pdfs/math-for-ai/erfanios-math-for-ai-math-for-ai-cherrypick.pdf",
+    "release_url": "https://github.com/erfanios/pdf-push-submodul/releases/download/math-for-ai-pdf-latest/math-for-ai-cherrypick.pdf",
+    "sha": "f525405f3cd0940546a184e8ef3a5f7da2ec7475717df68f725f1a1abe80eb4e",
+    "updated_at": "2027-01-02T15:38:56+01:00"
+  },
+  {
+    "id": "erfanios-math-for-ai-math-for-ai-summeries",
+    "title": "Math for AI Summeries",
+    "course": "Math for Ai",
+    "category": "Zusammenfassungen",
+    "source_repo": "erfanios/pdf-push-submodul",
+    "source_key": "erfanios/math-for-ai",
+    "file_path": "published-pdfs/math-for-ai/erfanios-math-for-ai-math-for-ai-summeries.pdf",
+    "release_url": "https://github.com/erfanios/pdf-push-submodul/releases/download/math-for-ai-pdf-latest/math-for-ai-summeries.pdf",
+    "sha": "55be9e44d536f820d490fc05995e08e53f26b3875023393b81ecd0f7a269fca2",
+    "updated_at": "2027-01-02T15:38:56+01:00"
+  },
+  {
     "id": "erfanios-stochastik-stoch-zusammenfassung",
     "title": "Stochastik Zusammenfassung",
     "course": "Stochastik",
